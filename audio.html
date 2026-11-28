@@ -169,6 +169,17 @@ audio { display: block; width: 100%; margin-bottom: 12px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 <link rel="stylesheet" href="theme.css">
+<!-- Subresource Integrity for the CDN fallbacks of the media engine: a changed file is refused, not run. -->
+<script type="importmap">
+{
+ "integrity": {
+  "https://cdn.jsdelivr.net/npm/mediabunny@1.46.0/dist/bundles/mediabunny.mjs": "sha384-2Sv7Jv8S95APAX20v9t/Zp5sgYreUmMdxaXhfiFnvuwn42jxXTfVY6Q1+2UxiuZF",
+  "https://cdn.jsdelivr.net/npm/mediabunny@1.46.0/dist/bundles/mediabunny.min.mjs": "sha384-3VIeg60mtBMCe8DMkq4M2GWmb2o4W2w8bV2h4Mn/ekZZ0eXdcyuE7S5z834msDKg",
+  "https://unpkg.com/mediabunny@1.46.0/dist/bundles/mediabunny.mjs": "sha384-2Sv7Jv8S95APAX20v9t/Zp5sgYreUmMdxaXhfiFnvuwn42jxXTfVY6Q1+2UxiuZF",
+  "https://unpkg.com/mediabunny@1.46.0/dist/bundles/mediabunny.min.mjs": "sha384-3VIeg60mtBMCe8DMkq4M2GWmb2o4W2w8bV2h4Mn/ekZZ0eXdcyuE7S5z834msDKg"
+ }
+}
+</script>
 <script data-goatcounter="https://rizky-wicaksono.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -443,13 +454,13 @@ audio { display: block; width: 100%; margin-bottom: 12px; }
   }
 
   /* ---------- Engine loading ---------- */
-  function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  var SRI = {"mediabunny.cjs": "sha384-wzCLP3AV//cDUg5Jfhg/agwBkSDm230f+mPIpGL6nZSjqd0b/2YDZfT96bMe+oK9", "mediabunny.min.cjs": "sha384-SqyS2mQtJA7nCgykMLHcxN326Beh23DMR1MEUxqyk1Gbxey49jDQQ5SzdemwpHQx"};
+  function loadScript(src, integrity) { return new Promise(function (res, rej) { var s = document.createElement('script'); if (integrity) { s.integrity = integrity; s.crossOrigin = 'anonymous'; s.referrerPolicy = 'no-referrer'; } s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   function loadEngine() {
     var hosts = ['https://cdn.jsdelivr.net/npm/mediabunny@1.46.0/dist/bundles/', 'https://unpkg.com/mediabunny@1.46.0/dist/bundles/'];
     var chain = Promise.resolve(null);
     chain = chain.then(function () { return import('./lib/mediabunny.min.mjs').catch(function () { return null; }); });
     /* CDN fallbacks: only used if the local copy cannot load (for example when the page is opened straight from disk). */
-    chain = chain.then(function (m) { return m || import('https://cdn.jsdelivr.net/npm/mediabunny@1.46.0/+esm').catch(function () { return null; }); });
     hosts.forEach(function (base) {
       ['mediabunny.mjs', 'mediabunny.min.mjs'].forEach(function (f) {
         chain = chain.then(function (m) { return m || import(base + f).catch(function () { return null; }); });
@@ -457,7 +468,7 @@ audio { display: block; width: 100%; margin-bottom: 12px; }
     });
     hosts.forEach(function (base) {
       ['mediabunny.cjs', 'mediabunny.min.cjs'].forEach(function (f) {
-        chain = chain.then(function (m) { return m || loadScript(base + f).then(function () { return window.Mediabunny || null; }, function () { return null; }); });
+        chain = chain.then(function (m) { return m || loadScript(base + f, SRI[f]).then(function () { return window.Mediabunny || null; }, function () { return null; }); });
       });
     });
     return chain;

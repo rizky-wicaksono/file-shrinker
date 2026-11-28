@@ -130,8 +130,6 @@ legend { display: block; padding: 0; margin: 0 0 8px; font-weight: 600; font-siz
 <script data-goatcounter="https://rizky-wicaksono.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<script src="lib/pdf.min.js"></script>
-<script src="lib/pdf-lib.min.js"></script>
 
 <a class="skip" href="#main">Skip to the tool</a>
 <header class="sitebar"><div class="wrap">
@@ -254,6 +252,9 @@ legend { display: block; padding: 0; margin: 0 0 8px; font-weight: 600; font-siz
   </ul>
 </div></footer>
 
+<!-- The PDF engines load here, after the page content, so the page shows at once instead of waiting for ~850 KB of script. -->
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf-lib.min.js"></script>
 <script>
 (function () {
   'use strict';
