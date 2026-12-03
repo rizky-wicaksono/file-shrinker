@@ -6,6 +6,12 @@ File Shrinker is a set of three small web tools: one for video (MP4), one for au
 
 Built by [Rizky Wicaksono](https://rizky-wicaksono.github.io) as part of a public experiment in *public relations engineering* (more on that [below](#why-this-exists-public-relations-engineering)).
 
+Part of the **[PR Engineer Toolkit](https://github.com/rizky-wicaksono/pr-engineer-tools)**: small, free tools for the repetitive parts of public relations work.
+
+**[Open File Shrinker →](https://rizky-wicaksono.github.io/file-shrinker/)**
+
+![File Shrinker PDF Compressor screenshot](docs/screenshot.png)
+
 ---
 
 ## The tools
@@ -103,6 +109,10 @@ Ideas:
 - Shrink pictures inside PowerPoint (`.pptx`) files directly.
 
 Suggestions and bug reports are welcome through GitHub Issues.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). Libraries in `lib/` and fonts in `fonts/` keep their own licenses, listed in `licenses/`.
 
 ---
 
