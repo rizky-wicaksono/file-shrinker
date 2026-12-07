@@ -4,15 +4,15 @@ Shrinko is the new name of File Shrinker: the tool names now end in "o", after W
 
 **Make videos, audio recordings and PDFs smaller, right in your browser. Free, no sign-up, and your files never leave your computer.**
 
-File Shrinker is a set of three small web tools: one for video (MP4), one for audio (M4A) and one for PDF. You open a page, drop in a file, pick how small you want it, and download the result. All the work happens on your own device.
+Shrinko is a set of three small web tools: one for video (MP4), one for audio (M4A) and one for PDF. You open a page, drop in a file, pick how small you want it, and download the result. All the work happens on your own device.
 
 Built by [Rizky Wicaksono](https://rizky-wicaksono.github.io) as part of a public experiment in *public relations engineering* (more on that [below](#why-this-exists-public-relations-engineering)).
 
 Part of the **[PR Engineer Toolkit](https://github.com/rizky-wicaksono/pr-engineer-tools)**: small, free tools for the repetitive parts of public relations work.
 
-**[Open File Shrinker →](https://rizky-wicaksono.github.io/file-shrinker/)**
+**[Open Shrinko →](https://rizky-wicaksono.github.io/file-shrinker/)**
 
-![File Shrinker PDF Compressor screenshot](docs/screenshot.png)
+![Shrinko (File Shrinker) PDF Compressor screenshot](docs/screenshot.png)
 
 ---
 
@@ -44,7 +44,7 @@ Part of the **[PR Engineer Toolkit](https://github.com/rizky-wicaksono/pr-engine
 
 Many "free" online compressors upload your file to their server. For press releases under embargo, client documents or unreleased footage, that is a real risk.
 
-File Shrinker works differently:
+Shrinko works differently:
 
 - Your file is read and processed **inside your browser tab**. It is never sent to any server, including GitHub's.
 - There are no accounts, no tracking and no analytics.
@@ -62,7 +62,7 @@ I'm Rizky Wicaksono, a PR consultant based in Jakarta. As a **public relations e
 - **Turn PR playbooks into small tools that can be reused** by me, my team, and anyone else who finds them useful.
 - **Write openly about what works and what doesn't**, including the failures.
 
-File Shrinker is one of those tools. In PR work you constantly need to send big files: event videos to newsrooms, interview audio to editors, press kits through upload forms that cap at a few megabytes. Most online compressors that do this well are paid, add watermarks, or want your file on their server. So I made a free one that runs entirely in the browser.
+Shrinko is one of those tools. In PR work you constantly need to send big files: event videos to newsrooms, interview audio to editors, press kits through upload forms that cap at a few megabytes. Most online compressors that do this well are paid, add watermarks, or want your file on their server. So I made a free one that runs entirely in the browser.
 
 More tools: **[rizky-wicaksono.github.io/tools](https://rizky-wicaksono.github.io/tools/)**. Write-ups: [rizky-wicaksono.github.io](https://rizky-wicaksono.github.io)
 
@@ -93,7 +93,7 @@ theme.css    shared look: colour tokens, header, footer, buttons
 lib/         pdf.min.js, pdf.worker.min.js, pdf-lib.min.js, mediabunny.min.mjs
 fonts/       fonts.css and five Manrope .woff2 files
 licenses/    licenses for the libraries and fonts
-og.png       preview image for links shared on WhatsApp, LinkedIn and so on
+og-v3.png    preview image for links shared on WhatsApp, LinkedIn and so on
 ```
 
 ## Roadmap
