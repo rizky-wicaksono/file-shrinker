@@ -1,4 +1,6 @@
-# File Shrinker
+# Shrinko (File Shrinker)
+
+Shrinko is the new name of File Shrinker: the tool names now end in "o", after Wicaksono. The address stays the same.
 
 **Make videos, audio recordings and PDFs smaller, right in your browser. Free, no sign-up, and your files never leave your computer.**
 
