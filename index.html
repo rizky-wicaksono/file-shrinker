@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Free tools to make videos, audio and PDFs smaller, right in your browser. Files are never uploaded.">
+<meta name="description" content="Free tools to make PDFs, PowerPoint decks, videos and audio smaller, right in your browser. Files are never uploaded.">
 <meta name="author" content="Rizky Wicaksono">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shrinko (File Shrinker)">
 <meta property="og:title" content="Shrinko (File Shrinker)">
-<meta property="og:description" content="Free tools to make videos, audio and PDFs smaller, right in your browser. Files are never uploaded.">
+<meta property="og:description" content="Free tools to make PDFs, PowerPoint decks, videos and audio smaller, right in your browser. Files are never uploaded.">
 <meta property="og:url" content="https://rizky-wicaksono.github.io/file-shrinker/">
 <meta property="og:image" content="https://rizky-wicaksono.github.io/file-shrinker/og-v3.png">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Shrinko (File Shrinker): make PDFs, videos and audio smaller in your browser. 27.4 MB to 11.4 MB.">
+<meta property="og:image:alt" content="Shrinko (File Shrinker): make PDFs, PowerPoint decks, videos and audio smaller in your browser. 27.4 MB to 11.4 MB.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rizky-wicaksono.github.io/file-shrinker/og-v3.png">
-<meta name="twitter:image:alt" content="Shrinko (File Shrinker): make PDFs, videos and audio smaller in your browser. 27.4 MB to 11.4 MB.">
+<meta name="twitter:image:alt" content="Shrinko (File Shrinker): make PDFs, PowerPoint decks, videos and audio smaller in your browser. 27.4 MB to 11.4 MB.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Shrinko (File Shrinker)</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="theme.css">
 <meta name="theme-color" content="#0a0a0a">
 <style>
-.tools { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 36px; }
+.tools { display: grid; gap: 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 36px; }
 .tool {
   display: flex; flex-direction: column; gap: 6px; padding: 24px; text-decoration: none; color: inherit;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
@@ -44,7 +44,7 @@
 .how li::before { content: counter(s); display: block; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--accent); margin-bottom: 10px; }
 .how b { display: block; font-size: 17px; margin-bottom: 4px; }
 .how span { color: var(--muted); font-size: 15px; }
-@media (max-width: 860px) { .tools { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 960px) { .tools { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .tools, .how { grid-template-columns: 1fr; } .tools { margin-top: 28px; } .how { margin-top: 36px; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
@@ -64,7 +64,7 @@
 <div class="hero"><div class="wrap">
   <a class="crumb" href="https://rizky-wicaksono.github.io/tools/">← All tools</a>
   <h1>Shrinko (File Shrinker)</h1>
-  <p class="lead">Make PDFs, videos and audio recordings small enough to email or upload. Everything runs in your own browser, so your files are never uploaded.</p>
+  <p class="lead">Make PDFs, PowerPoint decks, videos and audio recordings small enough to email or upload. Everything runs in your own browser, so your files are never uploaded.</p>
   <ul class="trust" aria-label="About this tool">
     <li>Free, no sign-up</li><li>Files stay on your device</li><li>Works on phone and laptop</li>
   </ul>
@@ -79,6 +79,14 @@
       <span class="desc">Shrink heavy slide decks to fit an email, with text kept sharp and searchable.</span>
       <span class="best">Best for decks, press kits, scans</span>
       <span class="go">Open PDF tool</span>
+    </a>
+    <a class="tool" href="ppt.html">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M7 12l3-3 3 2 4-4"/></svg></span>
+      <span class="kind">PowerPoint</span>
+      <span class="name">PowerPoint Compressor</span>
+      <span class="desc">Resize the photos inside a .pptx so the deck fits an email. Slides and text stay as they are.</span>
+      <span class="best">Best for photo-heavy decks and pitch decks</span>
+      <span class="go">Open PowerPoint tool</span>
     </a>
     <a class="tool" href="video.html">
       <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>
