@@ -24,6 +24,7 @@ Part of the **[PR Engineer Toolkit](https://github.com/rizky-wicaksono/pr-engine
 | [`video.html`](video.html) | **MP4 Compressor.** Choose a resolution and quality, or type a target size such as 25 MB | Event footage, spokesperson clips, videos that are too big for email or WhatsApp |
 | [`audio.html`](audio.html) | **M4A Compressor.** Set bitrate, switch to mono, lower the sample rate. Saves a real `.m4a` file | Interview recordings, podcasts, voice notes |
 | [`pdf.html`](pdf.html) | **PDF Compressor.** Two methods: *Keep text* shrinks only the pictures inside the PDF, *Pages as pictures* turns each page into one image. Set a target such as "under 18 MB" and it picks the sharpest setting that fits | Heavy slide decks for email, press kits, scanned documents |
+| [`ppt.html`](ppt.html) | **PowerPoint Compressor.** Opens a .pptx (a ZIP), resizes and re-saves the JPEG and PNG pictures inside, and writes a new .pptx. Transparent PNGs stay PNG. Set a target such as "under 18 MB". Video, audio, text and animations are copied untouched. .pptx only, not old .ppt | Photo-heavy decks and pitch decks for email |
 
 ## How to use it
 
@@ -84,11 +85,12 @@ To try it on your own computer, download the repository and run a small local we
 - Video and audio: [Mediabunny](https://github.com/Vanilagy/mediabunny) 1.46.0 with the browser's WebCodecs encoders.
 - PDF: [PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174 to read and render pages, and [pdf-lib](https://pdf-lib.js.org/) 1.17.1 to write the new file.
 - *Keep text* finds every picture in the PDF, decodes it in the browser, scales it down to what the page size needs at the chosen quality (for example 150 dpi for "Balanced"), and saves it as JPEG. Transparency masks stay lossless. A picture is only replaced when the new version is clearly smaller. Text, fonts, vector graphics and links are copied unchanged.
+- PowerPoint: no library. A `.pptx` is a ZIP, so a small built-in reader and writer use the browser's own `DecompressionStream` and `CompressionStream`. Pictures in `ppt/media` are resized on a canvas; JPEGs with a rotation tag or colour type the tool does not handle are skipped, PNGs with transparency stay PNG, and opaque photo-like PNGs can become JPEG (references in the `.rels` files and `[Content_Types].xml` are updated). Every other part is copied byte for byte. Before offering the file, the tool re-opens it and checks every part and every picture reference.
 - Look and feel: shared with [rizky-wicaksono.github.io](https://rizky-wicaksono.github.io/). All colours, the font and the header and footer live in `theme.css`, so the style can change in one place. Font: Manrope.
 - Everything is stored in the repository: libraries in `lib/`, fonts in `fonts/`, and their licenses in `licenses/`.
 
 ```
-index.html   video.html   audio.html   pdf.html
+index.html   video.html   audio.html   pdf.html   ppt.html
 theme.css    shared look: colour tokens, header, footer, buttons
 lib/         pdf.min.js, pdf.worker.min.js, pdf-lib.min.js, mediabunny.min.mjs
 fonts/       fonts.css and five Manrope .woff2 files
@@ -108,7 +110,6 @@ Done:
 Ideas:
 
 - Also shrink CMYK and other less common picture types inside PDFs (they are left as they are for now).
-- Shrink pictures inside PowerPoint (`.pptx`) files directly.
 
 Suggestions and bug reports are welcome through GitHub Issues.
 
