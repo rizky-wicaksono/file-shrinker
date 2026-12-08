@@ -95,7 +95,7 @@ theme.css    shared look: colour tokens, header, footer, buttons
 lib/         pdf.min.js, pdf.worker.min.js, pdf-lib.min.js, mediabunny.min.mjs
 fonts/       fonts.css and five Manrope .woff2 files
 licenses/    licenses for the libraries and fonts
-og-v3.png    preview image for links shared on WhatsApp, LinkedIn and so on
+og-v4.png    preview image for links shared on WhatsApp, LinkedIn and so on
 ```
 
 ## Roadmap
