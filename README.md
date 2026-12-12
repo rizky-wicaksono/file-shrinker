@@ -2,9 +2,9 @@
 
 Shrinko is the new name of File Shrinker: the tool names now end in "o", after Wicaksono. The address stays the same.
 
-**Make videos, audio recordings and PDFs smaller, right in your browser. Free, no sign-up, and your files never leave your computer.**
+**Make videos, audio recordings, PDFs and PowerPoint files smaller, right in your browser. Free, no sign-up, and your files never leave your computer.**
 
-Shrinko is a set of three small web tools: one for video (MP4), one for audio (M4A) and one for PDF. You open a page, drop in a file, pick how small you want it, and download the result. All the work happens on your own device.
+Shrinko is a set of four small web tools: one for video (MP4), one for audio (M4A), one for PDF and one for PowerPoint (.pptx). You open a page, drop in a file, pick how small you want it, and download the result. All the work happens on your own device.
 
 Built by [Rizky Wicaksono](https://rizky-wicaksono.github.io) as part of a public experiment in *public relations engineering* (more on that [below](#why-this-exists-public-relations-engineering)).
 
@@ -20,11 +20,13 @@ Part of the **[PR Engineer Toolkit](https://github.com/rizky-wicaksono/pr-engine
 
 | Page | What it does | Good for |
 |---|---|---|
-| [`index.html`](index.html) | Start page that links to the three tools | |
+| [`index.html`](index.html) | Start page that links to the four tools | |
 | [`video.html`](video.html) | **MP4 Compressor.** Choose a resolution and quality, or type a target size such as 25 MB | Event footage, spokesperson clips, videos that are too big for email or WhatsApp |
 | [`audio.html`](audio.html) | **M4A Compressor.** Set bitrate, switch to mono, lower the sample rate. Saves a real `.m4a` file | Interview recordings, podcasts, voice notes |
 | [`pdf.html`](pdf.html) | **PDF Compressor.** Two methods: *Keep text* shrinks only the pictures inside the PDF, *Pages as pictures* turns each page into one image. Set a target such as "under 18 MB" and it picks the sharpest setting that fits | Heavy slide decks for email, press kits, scanned documents |
 | [`ppt.html`](ppt.html) | **PowerPoint Compressor.** Opens a .pptx (a ZIP), resizes and re-saves the JPEG and PNG pictures inside, and writes a new .pptx. Transparent PNGs stay PNG. Set a target such as "under 18 MB". Video, audio, text and animations are copied untouched. .pptx only, not old .ppt | Photo-heavy decks and pitch decks for email |
+
+Guides: [compress a video for email and WhatsApp](https://rizky-wicaksono.github.io/guides/how-to-compress-a-video-for-email-and-whatsapp/) · [make an audio file smaller](https://rizky-wicaksono.github.io/guides/how-to-make-an-audio-file-smaller/) · [compress a PDF for email](https://rizky-wicaksono.github.io/guides/how-to-compress-a-pdf-for-email/)
 
 ## How to use it
 
@@ -48,16 +50,16 @@ Many "free" online compressors upload your file to their server. For press relea
 Shrinko works differently:
 
 - Your file is read and processed **inside your browser tab**. It is never sent to any server, including GitHub's.
-- There are no accounts, no tracking and no analytics.
+- There are no accounts. The pages do load a [GoatCounter](https://www.goatcounter.com/) script to count page views.
 - When you close the tab, everything is gone.
 
-The pages don't load anything from other websites either: the code libraries and fonts are stored in this repository (see [Technical notes](#technical-notes)).
+The code libraries and fonts are stored in this repository (see [Technical notes](#technical-notes)). The video and audio tools load their library from a public CDN only if the local copy can't load.
 
 ## Why this exists: public relations engineering
 
 Marketing has had "marketing engineers" and growth engineers for years: people who know the craft *and* can build the tools that make it faster. Public relations mostly doesn't have that role yet. I'm trying to build it.
 
-I'm Rizky Wicaksono, a PR consultant based in Jakarta. As a **public relations engineer**, my aim is to:
+I'm Rizky Wicaksono, a PR consultant based in Jakarta. As a **[public relations engineer](https://rizky-wicaksono.github.io/guides/what-is-a-pr-engineer/)**, my aim is to:
 
 - **Use AI and just enough code to cut repetitive PR work** such as media monitoring, first drafts, media lists and reporting, so more time goes to strategy and relationships.
 - **Turn PR playbooks into small tools that can be reused** by me, my team, and anyone else who finds them useful.
@@ -104,7 +106,8 @@ Done:
 
 - PDF *Keep text* mode that compresses only the pictures, so decks stay searchable.
 - Target size for PDFs ("under 18 MB"), picking the sharpest setting that fits.
-- Libraries and fonts stored in the repository, with no CDN calls.
+- Libraries and fonts stored in the repository; a CDN is only a fallback.
+- PowerPoint (.pptx) compressor.
 - Same look as the portfolio, listed on its [Tools page](https://rizky-wicaksono.github.io/tools/).
 
 Ideas:
